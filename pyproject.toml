@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hearthstone-card-agent"
+version = "0.1.0"
+description = "A terminal Hearthstone card search agent backed by Mafia and HearthstoneJSON MCP tools."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "certifi>=2025.0.0",
+  "mcp>=1.9.0,<2",
+  "openai>=1.75.0,<2",
+  "python-dotenv>=1.0.0,<2",
+  "rich>=13.9.0,<15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0,<9"]
+
+[project.scripts]
+hearthstone-agent = "hearthstone_agent.cli:main"
+hearthstone-mcp = "hearthstone_agent.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["hearthstone_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
